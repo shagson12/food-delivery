@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shagii's CraveCart</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,'Segoe UI',sans-serif;}
+    body{background:#fef7e8;}
+    header{background:#c73e2c;padding:0.8rem 2rem;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+    .logo h1{font-size:1.5rem;color:white;display:flex;align-items:center;gap:8px;}
+    .logo span{background:#ffefcf;color:#b53a24;padding:0.2rem 0.8rem;border-radius:40px;font-size:0.75rem;font-weight:600;}
+    .header-note{background:rgba(255,239,207,0.2);padding:0.3rem 1rem;border-radius:60px;font-size:0.8rem;color:#fff3e2;}
+    .main-layout{display:flex;padding:24px;gap:28px;flex-wrap:wrap;}
+    .menu-section{flex:1;min-width:240px;}
+    .menu-title{display:flex;align-items:baseline;gap:12px;margin-bottom:24px;}
+    .menu-title h2{font-size:1.8rem;font-weight:800;color:#c0412e;}
+    .menu-title p{background:#ffebdb;padding:4px 12px;border-radius:50px;font-size:0.75rem;font-weight:600;color:#b5482f;}
+    .card-grid{display:flex;flex-wrap:wrap;gap:20px;}
+    .card{background:white;width:220px;border-radius:28px;box-shadow:0 10px 20px -8px rgba(0,0,0,0.1);border:1px solid #ffebdd;transition:0.2s;}
+    .card:hover{transform:translateY(-3px);box-shadow:0 18px 25px -12px rgba(187,74,48,0.2);}
+    .card-img{height:140px;background-size:cover;background-position:center;border-radius:28px 28px 20px 20px;}
+    .card-content{padding:14px;}
+    .card h3{display:flex;justify-content:space-between;align-items:center;font-size:1.2rem;font-weight:700;color:#2c1e18;}
+    .price-tag{background:#fdebe3;color:#c3432b;padding:3px 10px;border-radius:40px;font-size:0.75rem;font-weight:700;}
+    .card p{color:#9f7b6a;font-size:0.75rem;margin:6px 0 12px;}
+    .card button{background:#dc4c34;border:none;width:100%;padding:8px;border-radius:50px;font-weight:700;color:white;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:0.2s;}
+    .card button:hover{background:#b93820;}
+    .cart-panel{width:290px;background:#fffbf5;border-radius:32px;padding:20px;box-shadow:0 12px 28px -10px rgba(80,40,20,0.12);border:1px solid #ffe7db;position:sticky;top:100px;align-self:start;}
+    .cart-panel h2{display:flex;align-items:center;gap:10px;font-size:1.4rem;font-weight:800;border-bottom:2px solid #f3dbc9;padding-bottom:12px;margin-bottom:16px;color:#3a2a23;}
+    #cartList{list-style:none;margin-bottom:16px;}
+    #cartList li{background:white;border-radius:60px;padding:8px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;border:1px solid #ffdecb;font-size:0.85rem;font-weight:500;}
+    .item-actions{display:flex;gap:5px;}
+    .item-actions button{background:#f0e2d8;border:none;width:28px;height:28px;border-radius:50%;font-weight:800;cursor:pointer;}
+    .item-actions button:hover{background:#dc4c34;color:white;}
+    .cart-total{background:#2f221c;color:#ffefdf;border-radius:60px;padding:10px 16px;margin:12px 0 14px;display:flex;justify-content:space-between;font-weight:800;}
+    select{width:100%;padding:10px 16px;border-radius:60px;border:1.5px solid #ffdac8;background:white;font-weight:500;margin:8px 0 16px;cursor:pointer;}
+    .checkout{background:#2b7a4b;border:none;width:100%;padding:12px;border-radius:60px;font-weight:800;color:white;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;}
+    .checkout:hover{background:#1f6540;}
+    .empty-cart-msg{text-align:center;padding:20px;color:#c7a18e;background:#fff4ed;border-radius:50px;}
+    footer{text-align:center;padding:18px;color:#b48b74;border-top:1px solid #ffe1cf;margin-top:16px;font-size:0.75rem;}
+    @media (max-width:780px){.main-layout{flex-direction:column;}.cart-panel{position:static;width:100%;}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo"><h1>🍕 Shagii's CraveCart <span>tasty & fast</span></h1></div>
+  <div class="header-note">⭐ 4.9 (2k+ reviews)</div>
+</header>
+<div class="main-layout">
+  <div class="menu-section">
+    <div class="menu-title"><h2>Today's cravings</h2><p>🔥12 items Available For Today</p></div>
+    <div class="card-grid" id="menu"></div>
+  </div>
+  <div class="cart-panel">
+    <h2><span>🛒</span> Your Cart <span id="itemCount" style="background:#ffe0d0;padding:0 10px;border-radius:30px;">0</span></h2>
+    <ul id="cartList"><li class="empty-cart-msg">Your cart feels hungry 🍽️</li></ul>
+    <div class="cart-total"><span>Total</span> <span id="total">$0</span></div>
+    <select id="payment"><option>💵 Cash on Delivery</option><option>💳 Card Payment</option><option>📱 Mobile Money</option></select>
+    <button class="checkout" onclick="checkout()">✅ Complete order</button>
+  </div>
+</div>
+<footer>© 2026 Shagii's CraveCart. Designed with ❤️</footer>
+<script>
+const foods=[
+  {name:"Burger",price:5,description:"Juicy beef, lettuce",img:"./images/burger.jpeg"},
+  {name:"Pizza",price:8,description:"Pepperoni, mozzarella",img:"images/pizza.jpeg"},
+  {name:"Loaded Fries",price:3,description:"Loaded with cheese",img:"./images/fries.jpeg"},
+  {name:"Drink",price:2,description:"Various flavors",img:"./images/drinks.jpeg"},
+  {name:"Hot Dog",price:4,description:"Grilled onions & sauces",img:"./images/hot dog.jpeg"},
+  {name:"Chicken",price:7,description:"Grilled option",img:"./images/chicken.jpeg"},
+  {name:"Ice Cream",price:3,description:"Vanilla, chocolate",img:"./images/ice cream.jpeg"},
+  {name:"Sandwich",price:4,description:"Club sandwich",img:"./images/sandwich.jpeg"},
+  {name:"Taco",price:5,description:"Mexican delicacy",img:"./images/tacos.jpeg"},
+  {name:"Shawarma",price:5,description:"Middle Eastern delight",img:"images/shawarma.jpeg"},
+  {name:"Milkshake",price:4,description:"Creamy and delicious",img:"./images/milkshake.jpeg"},
+  {name:"Fruit Salad",price:3,description:"Fruit Salad with Condensed Milk",img:"images/fruit salad.jpeg"}
+];
+const container=document.getElementById("menu");
+foods.forEach(f=>{let c=document.createElement("div");c.className="card";c.innerHTML=`<div class="card-img" style="background-image:url('${f.img}')"></div><div class="card-content"><h3>${f.name}<span class="price-tag">$${f.price}</span></h3><p>${f.description}</p><button onclick="addToCart('${f.name}',${f.price})"><span>➕</span> Add</button></div>`;container.appendChild(c);});
+let cart=[];
+function addToCart(n,p){let x=cart.find(i=>i.name===n);x?x.qty++:cart.push({name:n,price:p,qty:1});renderCart();}
+function renderCart(){let l=document.getElementById("cartList"),t=document.getElementById("total"),ic=document.getElementById("itemCount");
+if(!cart.length){l.innerHTML='<li class="empty-cart-msg">🛒 Your cart feels hungry 🍽️</li>';t.innerText='$0';ic.innerText='0';return;}
+let total=0,items=0,html='';
+cart.forEach((it,i)=>{total+=it.price*it.qty;items+=it.qty;html+=`<li><span><strong>${it.name}</strong> x${it.qty} $${it.price*it.qty}</span><div class="item-actions"><button onclick="changeQty(${i},-1)">−</button><button onclick="changeQty(${i},1)">+</button></div></li>`;});
+l.innerHTML=html;t.innerText='$'+total;ic.innerText=items;}
+window.changeQty=(i,d)=>{cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);renderCart();};
+window.checkout=()=>{if(!cart.length){alert("Your cart is empty!");return;}alert(`🎉 Order placed! Payment: ${document.getElementById("payment").value}`);cart=[];renderCart();};
+</script>
+</body>
+</html>
